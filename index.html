@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineer Roadmap — Anish Achutha</title>
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.2);
+  --text:#edeae3;--text2:#b0ada6;--text3:#6e6b64;
+  --purple:#b49eff;--purple-bg:#1c1830;--purple-border:#5a4aaa;
+  --teal:#2dd4a0;--teal-bg:#0b2820;--teal-border:#0d7a56;
+  --amber:#ffc947;--amber-bg:#251d08;--amber-border:#8a5c0a;
+  --coral:#ff7096;--coral-bg:#260f1a;--coral-border:#a03060;
+  --blue:#5ab4ff;--blue-bg:#0a1f38;--blue-border:#1a5fa8;
+  --green:#5ddb8a;--green-bg:#0a2818;--green-border:#1a7040;
+  --orange:#ff9a3c;--orange-bg:#241508;--orange-border:#954010;
+  --yellow:#f5e642;--yellow-bg:#1e1c04;--yellow-border:#7a7205;
+  --ml:#ff6b9d;--ml-bg:#2a0a1a;--ml-border:#aa2060;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'SF Mono','Fira Code','Cascadia Code',monospace;min-height:100vh;padding:2.5rem 1.2rem}
+.container{max-width:1100px;margin:0 auto}
+
+/* HEADER */
+header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:0.5px solid var(--border2)}
+.header-tag{font-size:12px;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+h1 span{color:var(--purple)}
+.header-meta{font-size:14px;color:var(--text3);line-height:1.7;max-width:600px}
+.header-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}
+.hstat{padding:10px 18px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:8px;font-size:13px}
+.hstat span{color:var(--purple);font-weight:600}
+
+/* FLOW OVERVIEW */
+.flow-section{margin-bottom:3rem}
+.section-label{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.flow-scroll{overflow:visible}
+.flow-track{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:4px 0}
+.flow-node{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;position:relative}
+.flow-box{padding:10px 12px;border-radius:8px;border:0.5px solid;font-size:11px;font-weight:600;letter-spacing:.02em;transition:all .2s;text-align:center;width:100%}
+.flow-box:hover{filter:brightness(1.25);transform:translateY(-2px)}
+.flow-week{font-size:10px;color:var(--text3);letter-spacing:.04em;text-align:center}
+.flow-arrow{display:none}
+.fn-math{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-border)}
+.fn-ml{background:var(--ml-bg);color:var(--ml);border-color:var(--ml-border)}
+.fn-dl{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}
+.fn-llm{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-border)}
+.fn-be{background:var(--orange-bg);color:var(--orange);border-color:var(--orange-border)}
+.fn-mlops{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.fn-sd{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.fn-res{background:var(--coral-bg);color:var(--coral);border-color:var(--coral-border)}
+
+/* PHASE NAV */
+.phase-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.pnav{font-size:12px;padding:8px 18px;border-radius:24px;border:0.5px solid var(--border2);cursor:pointer;background:transparent;color:var(--text2);letter-spacing:.03em;transition:all .15s;font-family:inherit;font-weight:500}
+.pnav:hover{border-color:var(--purple);color:var(--purple)}
+.pnav.on{background:var(--purple);color:#0a0a0a;border-color:var(--purple);font-weight:700}
+.pnav.ml-tab{border-color:var(--ml-border);color:var(--ml)}
+.pnav.ml-tab.on{background:var(--ml);color:#0a0a0a;border-color:var(--ml)}
+
+/* PHASE VIEW */
+.pview{display:none}.pview.on{display:block}
+.phase-header-block{margin-bottom:2rem}
+.phase-title-row{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.phase-pill{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:600;letter-spacing:.05em}
+.phase-title-text{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.phase-meta{font-size:14px;color:var(--text2);line-height:1.6;max-width:700px}
+.phase-why{font-size:13px;color:var(--text2);line-height:1.7;padding:14px 18px;border-left:3px solid;border-radius:0 8px 8px 0;margin-top:12px;max-width:700px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* WEEK SELECTOR */
+.wk-sel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.ws{font-size:12px;padding:6px 14px;border-radius:14px;border:0.5px solid var(--border);cursor:pointer;background:transparent;color:var(--text3);font-family:inherit;transition:all .15s}
+.ws:hover{border-color:var(--border2);color:var(--text2)}
+.ws.on{border-color:var(--border3);color:var(--text);background:var(--bg3)}
+
+/* WEEK CONTENT */
+.week-intro{font-size:14px;color:var(--text2);line-height:1.7;padding:14px 18px;background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;margin-bottom:1.2rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* KEYWORDS / PILLS */
+.keywords-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
+.kw{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* DAY GRID */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-bottom:1.4rem}
+.day-card{border:0.5px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.dc-head{padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.dc-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.slot{display:flex;flex-direction:column;gap:4px}
+.slot-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.slot-text{font-size:13px;line-height:1.65;color:var(--text2);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* PROJECTS SECTION */
+.projects-section{margin-top:1.2rem;margin-bottom:1.5rem}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.proj-card{border:0.5px solid var(--border);border-radius:10px;padding:16px;background:var(--bg2)}
+.proj-level{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.proj-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.proj-desc{font-size:12px;color:var(--text3);line-height:1.6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* CHART SECTION */
+.chart-section{margin-top:2rem;padding:20px;background:var(--bg2);border:0.5px solid var(--border);border-radius:12px}
+.chart-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:16px;letter-spacing:.03em}
+.progress-bars{display:flex;flex-direction:column;gap:10px}
+.pb-row{display:flex;align-items:center;gap:12px}
+.pb-label{font-size:12px;color:var(--text2);min-width:130px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:right}
+.pb-track{flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.pb-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.pb-pct{font-size:11px;color:var(--text3);min-width:32px}
+
+/* TIP */
+.tip{font-size:14px;color:var(--text2);line-height:1.7;padding:14px 18px;border-left:3px solid var(--purple-border);background:var(--purple-bg);border-radius:0 10px 10px 0;margin-top:1.5rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* ML SPECIAL HIGHLIGHT */
+.ml-banner{background:var(--ml-bg);border:1px solid var(--ml-border);border-radius:10px;padding:16px 20px;margin-bottom:1.5rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.ml-banner-title{font-size:14px;font-weight:700;color:var(--ml);margin-bottom:6px}
+.ml-banner-text{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* COLOR CLASSES */
+.theory-h{background:var(--purple-bg);color:var(--purple);border-bottom:0.5px solid var(--purple-border)}
+.theory-s{color:var(--purple)}
+.tools-h{background:var(--teal-bg);color:var(--teal);border-bottom:0.5px solid var(--teal-border)}
+.tools-s{color:var(--teal)}
+.build-h{background:var(--amber-bg);color:var(--amber);border-bottom:0.5px solid var(--amber-border)}
+.build-s{color:var(--amber)}
+.research-h{background:var(--coral-bg);color:var(--coral);border-bottom:0.5px solid var(--coral-border)}
+.research-s{color:var(--coral)}
+.system-h{background:var(--blue-bg);color:var(--blue);border-bottom:0.5px solid var(--blue-border)}
+.system-s{color:var(--blue)}
+.rest-h{background:var(--bg3);color:var(--text3);border-bottom:0.5px solid var(--border)}
+.rest-s{color:var(--text3)}
+.ml-h{background:var(--ml-bg);color:var(--ml);border-bottom:0.5px solid var(--ml-border)}
+.ml-s{color:var(--ml)}
+.be-h{background:var(--orange-bg);color:var(--orange);border-bottom:0.5px solid var(--orange-border)}
+.be-s{color:var(--orange)}
+
+footer{margin-top:4rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);letter-spacing:.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="header-tag">// complete roadmap · 2026 → 2028</div>
+  <h1>AI Engineer <span>Roadmap</span></h1>
+  <div class="header-meta">Anish Achutha · JSSATE Bangalore · German Masters 2028 · Built for zero assumptions — basics to advanced, in order.</div>
+  <div class="header-stats">
+    <div class="hstat"><span>7</span> phases</div>
+    <div class="hstat"><span>~40</span> weeks</div>
+    <div class="hstat"><span>1–2</span> hrs/day</div>
+    <div class="hstat"><span>30+</span> projects</div>
+    <div class="hstat"><span>1</span> paper target</div>
+  </div>
+</header>
+
+<div class="flow-section">
+  <div class="section-label">Learning flow — click any node to jump</div>
+  <div class="flow-scroll">
+    <div class="flow-track" id="flow-track"></div>
+  </div>
+</div>
+
+<div class="phase-nav" id="phase-nav"></div>
+<div id="phase-views"></div>
+
+<footer>
+  <span>Anish Achutha · AI Engineer Roadmap · Definitive Edition</span>
+  <span>March 2026</span>
+</footer>
+</div>
+
+<script>
+const PHASES = [
+  {
+    id:'p0',
+    nav:'0 · Python & Linux',
+    navClass:'',
+    flowLabel:'Python & Linux',
+    flowClass:'fn-math',
+    weeks:'Wks 1–3',
+    pill:'FOUNDATION',
+    pillColor:'var(--purple)',
+    pillBg:'var(--purple-bg)',
+    borderColor:'var(--purple-border)',
+    title:'Phase 0 — Python & Linux Fundamentals',
+    meta:'Weeks 1–3 · 1–2 hrs/day · Start here if you are not already comfortable in Python',
+    why:'Every single thing in this roadmap is built on Python and Linux. Before neural networks, before LangChain, before anything — you need to be fluent in Python and comfortable in a Linux terminal. This is not optional.',
+    whyColor:'var(--purple-border)',
+    tip:'If you already know Python at an intermediate level (functions, classes, list comprehensions, file I/O, basic OOP), skip Week 1 and start Week 2. If Linux terminal makes you nervous, do not skip. You will be living in the terminal for the next 2 years.',
+    chartTitle:'Skills you will have after Phase 0',
+    chart:[
+      {label:'Python fluency',pct:85,color:'var(--purple)'},
+      {label:'Linux / Bash',pct:75,color:'var(--teal)'},
+      {label:'Git / Version control',pct:80,color:'var(--amber)'},
+      {label:'Terminal comfort',pct:85,color:'var(--blue)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 1 — Python core',
+        intro:'Cover the Python fundamentals that every AI engineer uses daily. Focus on writing clean, readable code — not just code that works.',
+        keywords:[
+          {text:'variables & types',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'functions & scope',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'OOP & classes',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'list comprehensions',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'decorators',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'generators',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'error handling',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'file I/O',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'virtual environments',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'pip & packages',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Variables, data types, control flow, functions. Write 20 functions from scratch.'},
+          tue:{tag:'Theory',cls:'theory',text:'OOP — classes, inheritance, dunder methods, @property, @staticmethod.'},
+          wed:{tag:'Build',cls:'build',text:'List comprehensions, generators, iterators. Replace every for-loop you wrote with a comprehension.'},
+          thu:{tag:'Theory',cls:'theory',text:'Decorators and context managers. Understand what @property and @classmethod actually do.'},
+          fri:{tag:'Build',cls:'build',text:'Error handling, file I/O, working with JSON and CSV. Build a data parser.'},
+          sat:{tag:'Build',cls:'build',text:'Virtual environments, pip, requirements.txt. Set up a clean project from scratch.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Data Parser CLI',desc:'Read a CSV, clean it, output a JSON summary. Pure Python, no libraries.',color:'var(--purple)',bg:'var(--purple-bg)'},
+          {level:'Solid',name:'Mini Task Manager',desc:'OOP-based task manager with file persistence. Classes, decorators, file I/O all used.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 2 — Python for data + NumPy',
+        intro:'NumPy is the foundation of all numerical computing in Python. Every ML library — PyTorch, TensorFlow, Scikit-learn — is built on top of NumPy concepts. Master it now.',
+        keywords:[
+          {text:'NumPy arrays',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'broadcasting',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'vectorisation',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'array slicing',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'matrix operations',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Pandas DataFrames',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Matplotlib',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'async/await basics',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'NumPy — arrays, dtypes, shapes, axes. Understand what ndarray is at a memory level.'},
+          tue:{tag:'Build',cls:'build',text:'NumPy operations — broadcasting, vectorisation, matrix multiply, reshape, transpose. No Python loops.'},
+          wed:{tag:'Theory',cls:'theory',text:'Pandas — Series, DataFrame, read_csv, groupby, merge, apply, handling missing data.'},
+          thu:{tag:'Build',cls:'build',text:'Load a real dataset (Titanic). Clean it with Pandas. Answer 10 questions about it using groupby.'},
+          fri:{tag:'Build',cls:'build',text:'Matplotlib — line plots, scatter plots, histograms, subplots. Visualise your Titanic analysis.'},
+          sat:{tag:'Theory',cls:'theory',text:'Async/await in Python — event loop, coroutines, asyncio.gather(). Why it matters for AI services.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'EDA on Titanic',desc:'Full exploratory data analysis using Pandas and Matplotlib. 10 insights, 5 charts.',color:'var(--amber)',bg:'var(--amber-bg)'},
+          {level:'Solid',name:'NumPy Neural Net Layer',desc:'Implement a dense layer (forward pass only) using pure NumPy. No PyTorch yet.',color:'var(--purple)',bg:'var(--purple-bg)'},
+        ]
+      },
+      {
+        label:'Week 3 — Linux & Bash',
+        intro:'You will be working with remote servers, Docker containers, and cloud VMs constantly. Linux is not optional. Bash scripting will save you hours every week.',
+        keywords:[
+          {text:'filesystem structure',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'permissions & chmod',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'processes & jobs',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'grep / awk / sed',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'bash scripting',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'cron jobs',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'ssh & scp',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'tmux',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'git & GitHub',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'vim basics',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Filesystem — /etc /var /usr /proc /home. Permissions — chmod 755, chown. Why these matter.'},
+          tue:{tag:'Build',cls:'build',text:'Process management — ps, top, htop, kill, systemctl. Run a Python script as a background service.'},
+          wed:{tag:'Build',cls:'build',text:'grep, awk, sed — learn these three until they feel natural. 20 exercises.'},
+          thu:{tag:'Build',cls:'build',text:'Bash scripting — variables, loops, conditionals, functions, $? exit codes, piping.'},
+          fri:{tag:'Build',cls:'build',text:'ssh, scp, rsync — connect to a remote server. tmux — run a job without losing it on disconnect.'},
+          sat:{tag:'Build',cls:'build',text:'Git mastery — branching, merging, rebasing, cherry-pick, stash, bisect. Set up a clean GitHub workflow.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Bash automation script',desc:'Script that sets up a full Python ML project directory structure, virtual environment, and git repo in one command.',color:'var(--teal)',bg:'var(--teal-bg)'},
+          {level:'Solid',name:'System monitor dashboard',desc:'Bash script that logs CPU, memory, disk usage every minute via cron. Outputs a daily summary.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p1',
+    nav:'1 · Math Foundations',
+    flowLabel:'Math Foundations',
+    flowClass:'fn-math',
+    weeks:'Wks 4–9',
+    pill:'MATHEMATICS',
+    pillColor:'var(--purple)',
+    pillBg:'var(--purple-bg)',
+    borderColor:'var(--purple-border)',
+    title:'Phase 1 — Mathematics for AI',
+    meta:'Weeks 4–9 · 1–2 hrs/day · The theory that makes everything make sense',
+    why:'You can build with LangChain without knowing any maths. But you cannot understand why things break, you cannot read research papers, and you cannot design better systems. German universities will test this. Research interviewers will test this. Build it once, properly.',
+    whyColor:'var(--purple-border)',
+    tip:'You already know linear algebra basics — move fast through Week 4. Probability (Week 5) and calculus (Week 6) are where the real gaps are. Do not rush them. The information theory week (Week 9) directly feeds your Federated Learning research.',
+    chartTitle:'Skills after Phase 1',
+    chart:[
+      {label:'Probability & stats',pct:85,color:'var(--purple)'},
+      {label:'Calculus & gradients',pct:80,color:'var(--teal)'},
+      {label:'Linear algebra',pct:90,color:'var(--amber)'},
+      {label:'Information theory',pct:75,color:'var(--blue)'},
+      {label:'ML math readiness',pct:85,color:'var(--coral)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 4 — Linear Algebra',
+        intro:'You know this — go fast. Focus on the ML-relevant parts: eigenvalues, SVD, PCA. These show up constantly in research papers.',
+        keywords:[
+          {text:'vectors & matrices',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'matrix multiplication',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'transpose & inverse',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'determinant',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'eigenvalues & eigenvectors',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'SVD',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'PCA',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'dot product & projections',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'vector spaces',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Vectors, matrices, dot product, matrix multiply. You know this — do it in 1 hour and move on.'},
+          tue:{tag:'Theory',cls:'theory',text:'Eigenvalues and eigenvectors — what they mean geometrically. Why they appear everywhere in ML.'},
+          wed:{tag:'Theory',cls:'theory',text:'SVD — Singular Value Decomposition. Decompose a matrix into U, Σ, V^T. Why it matters for dimensionality reduction.'},
+          thu:{tag:'Build',cls:'build',text:'Implement PCA from scratch using NumPy. No sklearn. Apply to a 2D dataset and visualise the principal components.'},
+          fri:{tag:'Build',cls:'build',text:'Apply PCA to a real dataset with 20 features. Reduce to 2 dimensions. Plot. What is preserved, what is lost?'},
+          sat:{tag:'Practice',cls:'theory',text:'Interview prep: "What is PCA?" and "What is SVD?" Answer both out loud in 3 minutes each. Record yourself.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'PCA from scratch',desc:'NumPy-only PCA on Iris dataset. Visualise 4D data in 2D.',color:'var(--purple)',bg:'var(--purple-bg)'},
+          {level:'Solid',name:'Image compression with SVD',desc:'Compress a grayscale image using truncated SVD. Show quality at k=5, 20, 50, full rank.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 5 — Probability & Statistics',
+        intro:'Probability is the language of machine learning. Every loss function, every model output, every evaluation metric is a probability concept underneath.',
+        keywords:[
+          {text:'sample spaces & events',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'conditional probability',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'Bayes theorem',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'random variables',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'expectation & variance',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'normal distribution',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Bernoulli & Binomial',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Poisson distribution',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'covariance & correlation',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Central Limit Theorem',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'maximum likelihood estimation',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Sample spaces, events, conditional probability, Bayes theorem. Derive Bayes by hand — not from a formula, from first principles.'},
+          tue:{tag:'Theory',cls:'theory',text:'Random variables, expectation, variance, covariance. Derive Var(X) = E[X²] - (E[X])² from scratch.'},
+          wed:{tag:'Theory',cls:'theory',text:'Distributions — Normal, Bernoulli, Binomial, Poisson. When to use each. What they look like.'},
+          thu:{tag:'Build',cls:'build',text:'Simulate all four distributions in NumPy. Plot them with Matplotlib. 10 probability problems by hand.'},
+          fri:{tag:'Theory',cls:'theory',text:'MLE — Maximum Likelihood Estimation. Derive the MLE for a Gaussian. This is how neural networks learn.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Explain Bayes theorem with a concrete example." Answer without notes. This question appears in research interviews.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Probability simulator',desc:'Simulate and plot 5 distributions. Verify CLT with repeated sampling.',color:'var(--purple)',bg:'var(--purple-bg)'},
+          {level:'Solid',name:'Naive Bayes spam classifier',desc:'Build a spam classifier from scratch using Bayes theorem. No sklearn.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 6 — Calculus & Optimisation',
+        intro:'Backpropagation is just the chain rule applied repeatedly. Gradient descent is just following the negative gradient. Understand calculus and you understand how every neural network learns.',
+        keywords:[
+          {text:'derivatives',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'partial derivatives',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'chain rule',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'gradient',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Jacobian matrix',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'gradient descent',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'learning rate',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'minima & saddle points',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'convexity',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'backpropagation',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Derivatives, partial derivatives, gradient. What does "gradient of a function" mean physically?'},
+          tue:{tag:'Theory',cls:'theory',text:'Chain rule — this is backprop. Work through 10 chain rule examples by hand until it is automatic.'},
+          wed:{tag:'Build',cls:'build',text:'Implement gradient descent from scratch in pure Python. Apply to minimise f(x) = x² + 3x + 2.'},
+          thu:{tag:'Build',cls:'build',text:'Visualise a 2D loss surface with Matplotlib (3D plot). Animate your gradient descent steps.'},
+          fri:{tag:'Theory',cls:'theory',text:'Derive backprop by hand for a 2-layer network. One forward pass, one backward pass, every gradient.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Explain gradient descent to someone who has never heard of it." Then: "Why does backprop work?" Answer both.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'GD visualiser',desc:'Animate gradient descent on a 2D loss surface. Show step size effect.',color:'var(--amber)',bg:'var(--amber-bg)'},
+          {level:'Solid',name:'Linear regression from scratch',desc:'NumPy only. GD optimisation. No sklearn. Full training loop.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 7 — Information Theory',
+        intro:'Information theory is the mathematical foundation of why loss functions work. Cross-entropy, KL divergence, and mutual information appear everywhere — in training, in evaluation, and directly in your Federated Learning research.',
+        keywords:[
+          {text:'entropy',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'self-information',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'cross-entropy',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'KL divergence',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'mutual information',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'bits & nats',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'log loss',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Entropy — what it measures, why log₂ is used, what "bits of information" actually means.'},
+          tue:{tag:'Theory',cls:'theory',text:'Cross-entropy — derive it from MLE. Prove that minimising cross-entropy is the same as maximising likelihood.'},
+          wed:{tag:'Theory',cls:'theory',text:'KL divergence — what it measures, why it is not symmetric, where it appears in VAEs and FL.'},
+          thu:{tag:'Build',cls:'build',text:'Calculate entropy, cross-entropy, and KL divergence manually on a small dataset in Python.'},
+          fri:{tag:'Practice',cls:'theory',text:'"Why do we use cross-entropy instead of MSE for classification?" Write a full derivation. No notes.'},
+          sat:{tag:'Practice',cls:'theory',text:'Review all of Phase 1. Write 10 interview questions and answer every one without notes.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 1 Math done.'},
+        },
+        projects:[
+          {level:'Starter',name:'Information theory calculator',desc:'Python tool that computes entropy, cross-entropy, KL divergence for any two distributions.',color:'var(--purple)',bg:'var(--purple-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p2',
+    nav:'2 · Machine Learning ★',
+    navClass:'ml-tab',
+    flowLabel:'Machine Learning ★',
+    flowClass:'fn-ml',
+    weeks:'Wks 8–15',
+    pill:'MACHINE LEARNING ★ CORE',
+    pillColor:'var(--ml)',
+    pillBg:'var(--ml-bg)',
+    borderColor:'var(--ml-border)',
+    title:'Phase 2 — Machine Learning (Core)',
+    meta:'Weeks 8–15 · 1–2 hrs/day · The most important phase. Do not rush it.',
+    why:'★ THIS IS THE MOST IMPORTANT PHASE ★ Everything else in AI engineering is built on top of ML. If you skip this or rush it, you will have gaps that appear in every interview and in every research discussion. Classical ML + evaluation + model selection — these are the fundamentals that make you a real engineer, not just an API caller.',
+    whyColor:'var(--ml-border)',
+    tip:'Do NOT skip the "from scratch" implementations. You will be tempted to just use sklearn. Resist it. Implementing linear regression, logistic regression, and a decision tree from scratch is the difference between understanding ML and using ML. Both matter but you need both.',
+    chartTitle:'Skills after Phase 2',
+    chart:[
+      {label:'Classical ML algorithms',pct:90,color:'var(--ml)'},
+      {label:'Model evaluation',pct:85,color:'var(--teal)'},
+      {label:'Feature engineering',pct:80,color:'var(--amber)'},
+      {label:'Sklearn mastery',pct:85,color:'var(--blue)'},
+      {label:'ML intuition',pct:85,color:'var(--purple)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 8 — Supervised Learning Fundamentals',
+        intro:'Start with the simplest models. Linear regression and logistic regression are not "beginner" topics — they are the foundation that every more complex model builds on. Understand them completely.',
+        keywords:[
+          {text:'supervised learning',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'regression vs classification',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'linear regression',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'logistic regression',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'sigmoid function',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'MSE loss',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'binary cross-entropy',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'gradient descent',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'train/val/test split',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'overfitting',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'underfitting',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'bias-variance tradeoff',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'What is supervised learning? Inputs, outputs, labels, loss. The core ML loop: forward pass → loss → update.'},
+          tue:{tag:'ML Theory',cls:'ml',text:'Linear regression — hypothesis, cost function (MSE), normal equation, gradient descent solution.'},
+          wed:{tag:'Build',cls:'build',text:'Implement linear regression from scratch. NumPy only. Train on a housing dataset. Plot predictions vs actuals.'},
+          thu:{tag:'ML Theory',cls:'ml',text:'Logistic regression — sigmoid, binary cross-entropy, decision boundary. Why not linear regression for classification?'},
+          fri:{tag:'Build',cls:'build',text:'Implement logistic regression from scratch. NumPy only. Train on Titanic survival prediction.'},
+          sat:{tag:'Build',cls:'build',text:'Add L2 regularisation to both models. See how it reduces overfitting. Tune lambda.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'House price predictor',desc:'Linear regression from scratch on Boston housing. No sklearn.',color:'var(--ml)',bg:'var(--ml-bg)'},
+          {level:'Solid',name:'Titanic survival classifier',desc:'Logistic regression from scratch with regularisation. Full preprocessing pipeline.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 9 — Model Evaluation & Selection',
+        intro:'Most beginners skip this. Do not. Knowing how to evaluate a model is as important as building one. Bad evaluation = shipping broken models.',
+        keywords:[
+          {text:'confusion matrix',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'accuracy',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'precision',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'recall',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'F1 score',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'ROC curve & AUC',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'cross-validation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'k-fold CV',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'hyperparameter tuning',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'GridSearchCV',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'imbalanced classes',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'SMOTE',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'Confusion matrix, accuracy, precision, recall, F1. When is accuracy a bad metric? (Imbalanced classes.)'},
+          tue:{tag:'ML Theory',cls:'ml',text:'ROC curve and AUC. What does AUC actually measure? When do you care about it?'},
+          wed:{tag:'ML Theory',cls:'ml',text:'Cross-validation — why train/test split alone is not enough. K-fold, stratified k-fold, LOOCV.'},
+          thu:{tag:'Build',cls:'build',text:'Add full evaluation to your Titanic model: confusion matrix, F1, ROC curve, k-fold CV.'},
+          fri:{tag:'ML Theory',cls:'ml',text:'Hyperparameter tuning — GridSearchCV, RandomizedSearchCV. What is a hyperparameter vs a parameter?'},
+          sat:{tag:'Build',cls:'build',text:'Tune your logistic regression with GridSearchCV. Document what changed and why.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Full evaluation dashboard',desc:'Add all metrics + ROC curve to your Titanic classifier.',color:'var(--ml)',bg:'var(--ml-bg)'},
+          {level:'Solid',name:'Imbalanced classification',desc:'Credit card fraud dataset. Handle imbalance. Compare SMOTE vs class weights vs threshold tuning.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 10 — Tree-Based Models',
+        intro:'Decision trees, random forests, and gradient boosting are the most used ML algorithms in industry. XGBoost wins Kaggle competitions. You must understand these deeply.',
+        keywords:[
+          {text:'decision trees',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'information gain',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'Gini impurity',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'pruning',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'bagging',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'random forests',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'feature importance',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'boosting',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'gradient boosting',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'XGBoost',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'LightGBM',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'Decision trees — how splits are chosen (information gain, Gini). How overfitting happens and how pruning helps.'},
+          tue:{tag:'ML Theory',cls:'ml',text:'Ensembles — bagging vs boosting. Why averaging many weak models beats one strong model.'},
+          wed:{tag:'ML Theory',cls:'ml',text:'Random forests — bootstrap sampling, feature randomness, out-of-bag error, feature importance.'},
+          thu:{tag:'Build',cls:'build',text:'Train a decision tree and random forest on Titanic. Compare to logistic regression. Visualise the tree.'},
+          fri:{tag:'ML Theory',cls:'ml',text:'Gradient boosting — how each tree corrects the errors of the previous. XGBoost and LightGBM.'},
+          sat:{tag:'Build',cls:'build',text:'Train XGBoost on a Kaggle dataset. Tune with Optuna. Plot feature importance.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Decision tree visualiser',desc:'Train and visualise a decision tree. Show how depth affects accuracy.',color:'var(--ml)',bg:'var(--ml-bg)'},
+          {level:'Solid',name:'Kaggle tabular competition',desc:'Enter any tabular Kaggle competition. Use random forest + XGBoost + ensemble.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 11 — Unsupervised Learning',
+        intro:'Not all data has labels. Clustering, dimensionality reduction, and anomaly detection are essential tools that appear in real AI systems constantly.',
+        keywords:[
+          {text:'unsupervised learning',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'K-means clustering',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'DBSCAN',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'hierarchical clustering',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'silhouette score',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'t-SNE',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'UMAP',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'autoencoders',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'anomaly detection',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'Isolation Forest',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'K-means — algorithm, centroid initialisation, elbow method, limitations with non-spherical clusters.'},
+          tue:{tag:'ML Theory',cls:'ml',text:'DBSCAN — density-based clustering. Why it handles arbitrary shapes. Epsilon and min_samples.'},
+          wed:{tag:'Build',cls:'build',text:'Cluster a customer dataset with K-means and DBSCAN. Compare results. Visualise with t-SNE.'},
+          thu:{tag:'ML Theory',cls:'ml',text:'Dimensionality reduction — t-SNE vs UMAP. When to use each. What they preserve and what they lose.'},
+          fri:{tag:'ML Theory',cls:'ml',text:'Anomaly detection — Isolation Forest, one-class SVM. How they find outliers without labels.'},
+          sat:{tag:'Build',cls:'build',text:'Build an anomaly detector on a network traffic dataset. Flag unusual patterns.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Customer segmentation',desc:'K-means on customer purchase data. Name and describe each cluster.',color:'var(--ml)',bg:'var(--ml-bg)'},
+          {level:'Solid',name:'Anomaly detection system',desc:'Isolation Forest on credit card transactions. Tune precision/recall tradeoff.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 12 — Feature Engineering & Pipelines',
+        intro:'In real ML projects, 80% of the work is data preparation. Feature engineering is where domain knowledge meets ML. Sklearn pipelines make this reproducible.',
+        keywords:[
+          {text:'feature scaling',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'normalisation vs standardisation',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'one-hot encoding',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'ordinal encoding',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'missing value imputation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'feature selection',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'sklearn Pipeline',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'ColumnTransformer',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Optuna',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'data leakage',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'Feature scaling — when to normalise vs standardise. Why tree models do not need it but linear models do.'},
+          tue:{tag:'ML Theory',cls:'ml',text:'Encoding categorical variables — one-hot, ordinal, target encoding. When each is appropriate.'},
+          wed:{tag:'Build',cls:'build',text:'Build a full sklearn Pipeline: imputer → encoder → scaler → model. No data leakage.'},
+          thu:{tag:'ML Theory',cls:'ml',text:'Feature selection — correlation, mutual information, recursive feature elimination. Why fewer features can beat more.'},
+          fri:{tag:'Build',cls:'build',text:'Tune hyperparameters with Optuna. Understand the difference between grid search and Bayesian optimisation.'},
+          sat:{tag:'Build',cls:'build',text:'End-to-end ML project: raw CSV → feature engineering pipeline → trained model → evaluation report.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'End-to-end ML pipeline',desc:'Raw data → feature engineering → training → evaluation → serialised model. Production-ready. Well documented.',color:'var(--ml)',bg:'var(--ml-bg)'},
+        ]
+      },
+      {
+        label:'Week 13 — SVMs & Probabilistic Models',
+        intro:'SVMs are powerful and show up in research. Naive Bayes and Gaussian Processes are probabilistic models that every ML engineer should understand.',
+        keywords:[
+          {text:'support vectors',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'maximum margin',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'kernel trick',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'RBF kernel',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'soft margin',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Naive Bayes',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Gaussian Naive Bayes',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Gaussian Processes',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'uncertainty estimation',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'SVMs — maximum margin classifier, support vectors, soft margin (C parameter).'},
+          tue:{tag:'ML Theory',cls:'ml',text:'Kernel trick — why linear SVM in high-dimensional space = nonlinear boundary in original space. RBF kernel.'},
+          wed:{tag:'Build',cls:'build',text:'Train SVM on a nonlinearly separable dataset. Compare linear vs RBF kernel. Plot decision boundaries.'},
+          thu:{tag:'ML Theory',cls:'ml',text:'Naive Bayes — conditional independence assumption. Why it works despite being "naive."'},
+          fri:{tag:'Build',cls:'build',text:'Build a text classifier with Naive Bayes. Train on newsgroups dataset.'},
+          sat:{tag:'Practice',cls:'theory',text:'Compare all classifiers you have built: logistic regression, random forest, SVM, Naive Bayes. When would you choose each?'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Text classifier',desc:'Naive Bayes on 20 newsgroups. Compare with logistic regression. TF-IDF features.',color:'var(--ml)',bg:'var(--ml-bg)'},
+        ]
+      },
+      {
+        label:'Week 14 — Time Series & Regression Advanced',
+        intro:'Time series data is everywhere in production — monitoring, forecasting, anomaly detection. This is also where your backend and AI work will intersect.',
+        keywords:[
+          {text:'stationarity',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'autocorrelation',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'ARIMA',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'seasonality',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'trend decomposition',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Prophet',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'polynomial regression',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Ridge & Lasso',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'ElasticNet',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'ML Theory',cls:'ml',text:'Time series — stationarity, autocorrelation, trend, seasonality. Why standard ML fails on time series.'},
+          tue:{tag:'ML Theory',cls:'ml',text:'ARIMA — autoregression, differencing, moving average. When to use it.'},
+          wed:{tag:'Build',cls:'build',text:'Forecast stock prices or weather with ARIMA. Compare to a baseline (mean forecast).'},
+          thu:{tag:'ML Theory',cls:'ml',text:'Ridge and Lasso regression — how L2 and L1 regularisation shrink coefficients differently. ElasticNet combines both.'},
+          fri:{tag:'Build',cls:'build',text:'Compare Ridge, Lasso, ElasticNet on a high-dimensional dataset. Which features survive Lasso?'},
+          sat:{tag:'Build',cls:'build',text:'End-to-end time series project: data → decomposition → ARIMA → evaluation → forecast visualisation.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Time series forecaster',desc:'ARIMA + Prophet on real data. Interactive forecast visualisation.',color:'var(--ml)',bg:'var(--ml-bg)'},
+        ]
+      },
+      {
+        label:'Week 15 — ML Capstone + Review',
+        intro:'Consolidate everything from Phase 2. Build one complete ML system that you can explain end-to-end in an interview. This project goes on your GitHub and LinkedIn.',
+        keywords:[
+          {text:'end-to-end ML',c:'var(--ml)',bg:'var(--ml-bg)'},
+          {text:'experiment tracking',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'model serialisation',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'joblib / pickle',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'model cards',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'ML documentation',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Build',cls:'build',text:'Choose a real problem. Options: churn prediction, medical diagnosis, sentiment analysis, recommendation.'},
+          tue:{tag:'Build',cls:'build',text:'Data pipeline: load → clean → feature engineer → split. Zero data leakage.'},
+          wed:{tag:'Build',cls:'build',text:'Train 5 models. Track every experiment with MLflow or W&B. Compare systematically.'},
+          thu:{tag:'Build',cls:'build',text:'Tune the best model with Optuna. Evaluate with proper cross-validation. Document every decision.'},
+          fri:{tag:'Build',cls:'build',text:'Serialise the model. Write a model card: what it does, data it was trained on, performance, limitations.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Walk me through your ML project." 10 minute explanation. Record yourself. Every architecture decision justified.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 2 ML done.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Full ML system',desc:'Real problem, real data, full pipeline, 5 models compared, best model tuned, serialised, documented with model card. GitHub ready.',color:'var(--ml)',bg:'var(--ml-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p3',
+    nav:'3 · Deep Learning',
+    flowLabel:'Deep Learning',
+    flowClass:'fn-dl',
+    weeks:'Wks 16–23',
+    pill:'DEEP LEARNING',
+    pillColor:'var(--blue)',
+    pillBg:'var(--blue-bg)',
+    borderColor:'var(--blue-border)',
+    title:'Phase 3 — Deep Learning',
+    meta:'Weeks 16–23 · 1–2 hrs/day · Karpathy is your textbook',
+    why:'Deep learning is the engine behind everything in modern AI. If you understand how a neural network learns — backprop, attention, transformers — you can understand any paper, debug any model, and design better systems. Karpathy\'s Zero to Hero playlist covers 70% of this phase.',
+    whyColor:'var(--blue-border)',
+    tip:'Watch Karpathy at 1.25x speed. Pause constantly. Code along with every single video. If you watch without coding, you retain almost nothing. The nanoGPT video alone (Week 20) will give you more intuition than 6 months of reading blog posts.',
+    chartTitle:'Skills after Phase 3',
+    chart:[
+      {label:'Neural net fundamentals',pct:90,color:'var(--blue)'},
+      {label:'PyTorch',pct:85,color:'var(--purple)'},
+      {label:'Transformers',pct:80,color:'var(--teal)'},
+      {label:'Training & debugging',pct:80,color:'var(--amber)'},
+      {label:'HuggingFace',pct:75,color:'var(--coral)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 16 — Neural Net Foundations',
+        intro:'Start from micrograd — Karpathy\'s tiny autograd engine. Build backprop from scratch before you touch PyTorch. This is the single most important week in Phase 3.',
+        keywords:[
+          {text:'perceptron',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'activation functions',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'ReLU / sigmoid / tanh',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'computational graphs',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'forward pass',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'backward pass',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'autograd',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'weight initialisation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'vanishing gradients',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Karpathy micrograd — watch the full video. Computational graphs, forward pass, Value class.'},
+          tue:{tag:'Build',cls:'build',text:'Implement Value class from scratch: add, mul, tanh, exp, backward. Every line yourself.'},
+          wed:{tag:'Build',cls:'build',text:'Build a tiny 2-layer MLP using your engine. Train it on a toy dataset.'},
+          thu:{tag:'Theory',cls:'theory',text:'Activation functions — ReLU, sigmoid, tanh, GELU. Why ReLU replaced sigmoid. Dying ReLU problem.'},
+          fri:{tag:'Theory',cls:'theory',text:'Weight initialisation — Xavier, He. Why random init matters. Vanishing and exploding gradients.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Explain backpropagation." Answer completely, from computational graph to weight update. No notes.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'micrograd from scratch',desc:'Full re-implementation of Karpathy\'s micrograd. Train it on XOR.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      },
+      {
+        label:'Week 17 — Language Models & Embeddings',
+        intro:'Makemore teaches you how language models work from first principles — before transformers, before attention. The bigram model is conceptually the simplest language model. Understanding it makes GPT make sense.',
+        keywords:[
+          {text:'language model',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'bigram model',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'embeddings',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'embedding table',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'softmax',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'negative log likelihood',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'batch normalisation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'MLP language model',c:'var(--amber)',bg:'var(--amber-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Karpathy makemore pt1 — bigram model. What a language model is. Next-token prediction.'},
+          tue:{tag:'Build',cls:'build',text:'Build the bigram model. Train it on a names dataset. Generate new names.'},
+          wed:{tag:'Theory',cls:'theory',text:'Embeddings — what they are, why they compress information, geometric meaning of distance.'},
+          thu:{tag:'Build',cls:'build',text:'Karpathy makemore pt2 — MLP language model. Add an embedding layer.'},
+          fri:{tag:'Theory',cls:'theory',text:'Batch normalisation — why it stabilises training, what it normalises, internal covariate shift.'},
+          sat:{tag:'Practice',cls:'theory',text:'"What is an embedding?" and "What is a language model?" Answer both fully. These come up constantly.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Name generator',desc:'Bigram + MLP language model. Generate plausible names in any style.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      },
+      {
+        label:'Week 18 — CNNs',
+        intro:'Convolutional neural networks are the foundation of computer vision. Even if you focus on LLMs, you need to understand CNNs — they appear in research, in multimodal models, and in interviews.',
+        keywords:[
+          {text:'convolution operation',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'kernel / filter',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'stride & padding',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'feature maps',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'max pooling',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'receptive field',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'LeNet / VGG / ResNet',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'skip connections',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'transfer learning',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Convolution operation — kernel, stride, padding. Draw it by hand. Count the output dimensions.'},
+          tue:{tag:'Theory',cls:'theory',text:'Pooling, feature maps, receptive field. Why spatial locality matters for images.'},
+          wed:{tag:'Build',cls:'build',text:'Simple CNN in PyTorch on MNIST. Get above 98% accuracy.'},
+          thu:{tag:'Build',cls:'build',text:'Visualise the learned filters from your first conv layer. What patterns do they detect?'},
+          fri:{tag:'Theory',cls:'theory',text:'ResNet — skip connections, why they solve the vanishing gradient problem in deep networks.'},
+          sat:{tag:'Build',cls:'build',text:'Transfer learning — fine-tune a pretrained ResNet on a custom image dataset.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'MNIST classifier',desc:'CNN from scratch in PyTorch. 98%+ accuracy.',color:'var(--blue)',bg:'var(--blue-bg)'},
+          {level:'Solid',name:'Custom image classifier',desc:'Transfer learning with ResNet. 10-class classification on your own image dataset.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 19 — RNNs & Sequence Models',
+        intro:'RNNs are largely replaced by transformers but you must understand them to understand why transformers were invented. The limitations of RNNs directly motivate the attention mechanism.',
+        keywords:[
+          {text:'RNN',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'hidden state',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'vanishing gradient (RNN)',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'LSTM',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'cell state & gates',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'GRU',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'sequence to sequence',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'encoder-decoder',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'teacher forcing',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'RNNs — hidden state, unrolling, backprop through time. Why they struggle with long sequences.'},
+          tue:{tag:'Theory',cls:'theory',text:'LSTMs — cell state, forget gate, input gate, output gate. Why they solve the vanishing gradient.'},
+          wed:{tag:'Build',cls:'build',text:'Build a character-level RNN language model in PyTorch. Compare to your bigram model.'},
+          thu:{tag:'Theory',cls:'theory',text:'GRU — simplified LSTM. When to use GRU vs LSTM. Encoder-decoder architecture.'},
+          fri:{tag:'Practice',cls:'theory',text:'"Why did transformers replace RNNs?" Answer this fully — this is a common interview question.'},
+          sat:{tag:'Build',cls:'build',text:'Seq2seq model: train a simple translation model (numbers to words) with LSTM encoder-decoder.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'LSTM text generator',desc:'Character-level LSTM language model. Generate text in the style of a corpus.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      },
+      {
+        label:'Week 20 — Attention & Transformers',
+        intro:'The transformer is the most important architecture in modern AI. Understand it completely — not just how to use it, but how it works internally. This week changes everything.',
+        keywords:[
+          {text:'attention mechanism',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'queries, keys, values',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'scaled dot-product attention',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'multi-head attention',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'positional encoding',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'feed-forward layer',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'layer normalisation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'residual connections',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'encoder vs decoder',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'masked attention',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Attention — queries, keys, values. The dot-product intuition. Why softmax over the scores.'},
+          tue:{tag:'Theory',cls:'theory',text:'Scaled dot-product attention — why sqrt(dk) scaling. Multi-head attention — why multiple heads.'},
+          wed:{tag:'Build',cls:'build',text:'Implement single-head attention from scratch in PyTorch. No HuggingFace. Every line.'},
+          thu:{tag:'Theory',cls:'theory',text:'Karpathy nanoGPT — full transformer: attention + FFN + layer norm + residuals + positional encoding.'},
+          fri:{tag:'Build',cls:'build',text:'Code along with nanoGPT. Understand every single line. Train on Shakespeare.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Explain how a transformer works." 5 minute answer from scratch. This is asked in every serious AI interview.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'nanoGPT from scratch',desc:'Full transformer decoder. Train on a text corpus. Generate coherent text. Understand every line.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      },
+      {
+        label:'Week 21 — Training at Scale',
+        intro:'Training real models requires knowing the tricks that make training stable, fast, and reproducible. This is what separates people who train models from people who run notebooks.',
+        keywords:[
+          {text:'learning rate schedules',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'warmup',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'cosine annealing',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'gradient clipping',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'mixed precision (fp16)',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'gradient accumulation',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'checkpointing',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Weights & Biases',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'ablation studies',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Learning rate schedules — warmup, cosine decay, step decay. Why warmup helps.'},
+          tue:{tag:'Theory',cls:'theory',text:'Mixed precision training — fp16 vs fp32. Gradient clipping. Gradient accumulation for large batches.'},
+          wed:{tag:'Build',cls:'build',text:'Retrain your nanoGPT with warmup + cosine schedule. Log everything to W&B.'},
+          thu:{tag:'Build',cls:'build',text:'Ablation study — remove one trick at a time. Document what breaks and by how much.'},
+          fri:{tag:'Build',cls:'build',text:'Add gradient checkpointing. Compare training time and memory usage.'},
+          sat:{tag:'Practice',cls:'theory',text:'Read Karpathy\'s "A Recipe for Training Neural Networks." Summarise the 10 most important lessons.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Training experiment dashboard',desc:'W&B dashboard comparing 5 training configurations. Document every finding.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      },
+      {
+        label:'Week 22 — HuggingFace & Fine-tuning',
+        intro:'HuggingFace is the standard library for working with pretrained models. Master it — you will use it every day as an AI engineer.',
+        keywords:[
+          {text:'pretrained models',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'tokenisers',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'AutoModel',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'Trainer API',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'BERT / RoBERTa',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'GPT-2',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'fine-tuning',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'task-specific heads',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'HuggingFace Hub',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'model cards',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Tools',cls:'tools',text:'HuggingFace — tokenisers, AutoModel, AutoTokenizer, pipelines. Read the official NLP course chapters 1–3.'},
+          tue:{tag:'Build',cls:'build',text:'Fine-tune BERT on a text classification task using HuggingFace Trainer.'},
+          wed:{tag:'Tools',cls:'tools',text:'HuggingFace datasets library — loading, preprocessing, mapping, batching.'},
+          thu:{tag:'Build',cls:'build',text:'Add evaluation metrics (F1, precision, recall) to your fine-tuning run. Log to W&B.'},
+          fri:{tag:'Build',cls:'build',text:'Push your fine-tuned model to the HuggingFace Hub. Write a proper model card.'},
+          sat:{tag:'Build',cls:'build',text:'Fine-tune a generative model (GPT-2) on a custom text corpus. Generate text from it.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'BERT classifier + Hub',desc:'Fine-tuned BERT on a real task. Pushed to HuggingFace Hub with model card.',color:'var(--blue)',bg:'var(--blue-bg)'},
+          {level:'Masterpiece',name:'Custom GPT-2',desc:'GPT-2 fine-tuned on a domain-specific corpus. Demonstrates style transfer.',color:'var(--purple)',bg:'var(--purple-bg)'},
+        ]
+      },
+      {
+        label:'Week 23 — DL Capstone',
+        intro:'Consolidate everything from Phase 3. Build a complete deep learning system. This project must be better than anything you\'ve built before.',
+        keywords:[
+          {text:'end-to-end DL',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'model comparison',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'deployment readiness',c:'var(--amber)',bg:'var(--amber-bg)'},
+        ],
+        days:{
+          mon:{tag:'Build',cls:'build',text:'Choose a project: multimodal classifier, question-answering system, or code summariser.'},
+          tue:{tag:'Build',cls:'build',text:'Data pipeline — preprocessing, tokenisation, dataset creation.'},
+          wed:{tag:'Build',cls:'build',text:'Train and compare at least 3 architectures. Log everything.'},
+          thu:{tag:'Build',cls:'build',text:'Tune the best model. Write a thorough evaluation.'},
+          fri:{tag:'Build',cls:'build',text:'Clean up code. Push to GitHub. Write a technical README.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Walk me through your deep learning project." 10 minutes. Every decision justified.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 3 done.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Deep learning capstone',desc:'Real problem. Real data. 3+ architectures compared. Best model fine-tuned, evaluated, documented, and deployed.',color:'var(--blue)',bg:'var(--blue-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p4',
+    nav:'4 · LLMs & Agents',
+    flowLabel:'LLMs & Agents',
+    flowClass:'fn-llm',
+    weeks:'Wks 24–31',
+    pill:'AGENTIC AI',
+    pillColor:'var(--teal)',
+    pillBg:'var(--teal-bg)',
+    borderColor:'var(--teal-border)',
+    title:'Phase 4 — LLMs & Agentic AI',
+    meta:'Weeks 24–31 · 1–2 hrs/day · Go deeper than surface level',
+    why:'You already use LangChain. The gap is not building agents — it is understanding evaluation, memory architecture, and multi-agent orchestration. These are what separate junior from senior AI engineers. Weeks 26–27 (RAG evaluation + agent memory) are the most important.',
+    whyColor:'var(--teal-border)',
+    tip:'Every Saturday in this phase: explain what you built out loud, as if presenting to a senior engineer. The ability to articulate your architecture decisions is what gets you hired and gets your research taken seriously.',
+    chartTitle:'Skills after Phase 4',
+    chart:[
+      {label:'RAG systems',pct:90,color:'var(--teal)'},
+      {label:'Agent architecture',pct:85,color:'var(--purple)'},
+      {label:'LangChain / LangGraph',pct:90,color:'var(--amber)'},
+      {label:'Evaluation',pct:80,color:'var(--blue)'},
+      {label:'Fine-tuning (LoRA)',pct:75,color:'var(--coral)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 24 — LangChain Foundations',
+        intro:'Start from the basics even if you\'ve used LangChain before. The goal is to understand what is happening under the hood — not just how to call the API.',
+        keywords:[
+          {text:'LLM abstraction',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'prompt templates',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'chains',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'LLMChain',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'output parsers',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'document loaders',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'text splitters',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'embeddings',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'vector stores',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'Chroma / pgvector',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'LangChain architecture — what it abstracts, what it does not, when you should NOT use it.'},
+          tue:{tag:'Build',cls:'build',text:'Prompt templates, LLMChain, output parsers. Build 5 chains from scratch.'},
+          wed:{tag:'Theory',cls:'theory',text:'Document loaders and text splitters — why chunking strategy matters, fixed vs semantic chunking.'},
+          thu:{tag:'Build',cls:'build',text:'Embeddings and vector stores — embed a set of documents, store in Chroma, query semantically.'},
+          fri:{tag:'Build',cls:'build',text:'Build your first complete RAG pipeline: document → chunk → embed → store → retrieve → generate.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Explain how RAG works." Draw the architecture from memory. Explain every step.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Starter',name:'Document Q&A chatbot',desc:'RAG over a set of PDFs. LangChain + Chroma. Answer questions about your documents.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 25 — Advanced RAG',
+        intro:'Naive RAG fails in production. Advanced RAG techniques dramatically improve quality. This is what real AI engineers build.',
+        keywords:[
+          {text:'hybrid search',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'BM25',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'dense retrieval',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'reranking',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'cross-encoders',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'late chunking',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'contextual compression',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'multi-query retrieval',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'HyDE',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Why naive RAG fails — bad chunking, irrelevant retrieval, lost context. The 5 failure modes.'},
+          tue:{tag:'Theory',cls:'theory',text:'Hybrid search — BM25 (keyword) + dense (semantic). Why combining them beats either alone.'},
+          wed:{tag:'Theory',cls:'theory',text:'Reranking — cross-encoders vs bi-encoders. HyDE — generate a hypothetical answer to improve retrieval.'},
+          thu:{tag:'Build',cls:'build',text:'Rebuild your RAG with hybrid search. Add BM25 + dense retrieval. Measure quality improvement.'},
+          fri:{tag:'Build',cls:'build',text:'Add a reranker. Add multi-query retrieval (generate 3 variants of each query). Measure again.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How would you improve a RAG that gives wrong answers?" Full system design answer.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Production-grade RAG',desc:'Hybrid search + reranking + multi-query. Measurably better than naive RAG.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 26 — RAG Evaluation',
+        intro:'Most people building RAG cannot measure how good it is. This is the gap. RAGAS gives you objective metrics. This week alone makes you more credible than 90% of LLM developers.',
+        keywords:[
+          {text:'faithfulness',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'answer relevance',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'context precision',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'context recall',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'RAGAS',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'LLM-as-judge',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'evaluation datasets',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'LangSmith',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'tracing',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'RAG evaluation metrics — faithfulness (does answer come from context?), relevance, precision, recall.'},
+          tue:{tag:'Tools',cls:'tools',text:'RAGAS library — install, understand each metric, run on your RAG project from Week 25.'},
+          wed:{tag:'Build',cls:'build',text:'Build an evaluation dataset: 20 question-answer pairs with ground truth.'},
+          thu:{tag:'Build',cls:'build',text:'Run RAGAS. Score it. Find the weakest metric. Fix it. Rerun. Document the improvement.'},
+          fri:{tag:'Tools',cls:'tools',text:'LangSmith — add tracing to your RAG. See exactly what is happening inside every chain call.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How do you measure whether a RAG system is good?" Full answer with metrics and methodology.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Evaluated RAG system',desc:'RAG with RAGAS evaluation dashboard. Before/after comparison showing improvement.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 27 — Agent Memory',
+        intro:'Agents without memory are stateless toys. Real agents remember context across sessions, recall relevant past interactions, and build knowledge over time.',
+        keywords:[
+          {text:'episodic memory',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'semantic memory',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'procedural memory',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'in-context memory',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'pgvector',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'memory retrieval',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'MemGPT',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'context window management',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'conversation summarisation',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Memory types — episodic (what happened), semantic (facts), procedural (how to do things). MemGPT architecture.'},
+          tue:{tag:'Build',cls:'build',text:'Agent with short-term (in-context) and long-term (pgvector) memory. Persists across sessions.'},
+          wed:{tag:'Build',cls:'build',text:'Memory retrieval — agent retrieves relevant past interactions before answering.'},
+          thu:{tag:'Build',cls:'build',text:'Test: start a new session. Does the agent remember user preferences from 2 sessions ago?'},
+          fri:{tag:'Theory',cls:'theory',text:'Context window management — token budgets, compression, summarisation when context is full.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How would you give an AI agent long-term memory?" Draw the architecture. Explain every component.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Persistent memory agent',desc:'Agent that remembers you across sessions. Semantic search over past conversations.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 28 — Multi-Agent Systems',
+        intro:'Single agents hit limits. Multi-agent systems divide complex tasks between specialised agents. LangGraph is the right tool for this.',
+        keywords:[
+          {text:'supervisor pattern',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'worker agents',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'LangGraph',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'state machines',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'nodes & edges',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'conditional routing',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'CrewAI',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'agent communication',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'error recovery',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Multi-agent patterns — supervisor/worker, hierarchical, peer-to-peer. When each is appropriate.'},
+          tue:{tag:'Theory',cls:'theory',text:'LangGraph — state machines, nodes, edges, conditional routing. Why it is better than plain LangChain for agents.'},
+          wed:{tag:'Build',cls:'build',text:'Multi-agent research assistant: agent 1 searches, agent 2 summarises, agent 3 critiques.'},
+          thu:{tag:'Build',cls:'build',text:'Add a supervisor agent that routes tasks between sub-agents based on query type.'},
+          fri:{tag:'Build',cls:'build',text:'Add error recovery — if a sub-agent fails, the system retries or reroutes. No silent failures.'},
+          sat:{tag:'Practice',cls:'theory',text:'Draw your multi-agent architecture. Explain every design decision. What breaks at scale?'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Multi-agent research assistant',desc:'Supervisor + 3 specialised agents. LangGraph orchestration. Handles failure gracefully.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 29 — Fine-tuning (LoRA & QLoRA)',
+        intro:'Fine-tuning lets you adapt any open-source model to your specific domain. LoRA makes this possible on consumer hardware. This is a required skill for any serious AI engineer.',
+        keywords:[
+          {text:'fine-tuning',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'full fine-tuning',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'PEFT',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'LoRA',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'low-rank decomposition',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'QLoRA',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'quantisation',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'4-bit / 8-bit',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'instruction tuning',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'RLHF conceptually',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Fine-tuning vs RAG vs prompt engineering — when to use each. Tradeoffs in cost, latency, quality.'},
+          tue:{tag:'Theory',cls:'theory',text:'LoRA — low-rank decomposition. Why it reduces trainable parameters by 10,000x. The math.'},
+          wed:{tag:'Theory',cls:'theory',text:'QLoRA — quantisation + LoRA. 4-bit models. How it fits large models on small GPUs.'},
+          thu:{tag:'Build',cls:'build',text:'Fine-tune Mistral 7B with QLoRA on a custom dataset using HuggingFace + PEFT. If your local GPU is not enough: spin up a GCP A100 VM (n1-standard-8 + A100), SSH in, run your training script, shut it down when done. Learn this now.'},
+          fri:{tag:'Build',cls:'build',text:'Evaluate fine-tuned model vs base model. Measure the delta on your specific task.'},
+          sat:{tag:'Practice',cls:'theory',text:'"When would you fine-tune instead of using RAG?" Full answer with concrete examples.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Fine-tuned domain model',desc:'QLoRA fine-tuned model on a domain-specific dataset. Evaluated against base model. Deployed.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 30 — Function Calling & Tool Use',
+        intro:'Function calling is how LLMs connect to the real world — databases, APIs, code execution. Mastering this makes your agents dramatically more capable.',
+        keywords:[
+          {text:'function calling',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'tool definitions',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'structured outputs',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'JSON schema',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'parallel tool calls',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'tool chaining',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'ReAct pattern',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'code execution',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'fallback strategies',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Function calling — how the model decides to call a tool, JSON schema for tool definitions.'},
+          tue:{tag:'Build',cls:'build',text:'Agent that calls 3 real APIs (weather, search, database) via function calling.'},
+          wed:{tag:'Theory',cls:'theory',text:'ReAct pattern — reasoning + acting. Why this loop is more reliable than pure chain-of-thought.'},
+          thu:{tag:'Build',cls:'build',text:'Add parallel tool calls. Handle error cases. Handle cases where the model calls the wrong tool.'},
+          fri:{tag:'Build',cls:'build',text:'Code execution agent — agent writes Python, executes it, reads output, debugs errors.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Design an agent that can answer questions by calling APIs." Draw the full architecture.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'API-connected agent',desc:'Agent with 5+ tools: search, weather, calculator, database query, code execution.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Week 31 — LLM Capstone',
+        intro:'Build the best agent project you are capable of. This is your showcase piece for LinkedIn, German Masters applications, and internship applications.',
+        keywords:[
+          {text:'agentic coding',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'evaluation pipeline',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'deployment',c:'var(--amber)',bg:'var(--amber-bg)'},
+        ],
+        days:{
+          mon:{tag:'Build',cls:'build',text:'Capstone: agentic coding assistant — takes a task, writes code, runs tests, fixes errors.'},
+          tue:{tag:'Build',cls:'build',text:'Add memory, tool use, and multi-agent orchestration to your coding assistant.'},
+          wed:{tag:'Build',cls:'build',text:'Add RAGAS-style evaluation: how often does it produce correct code on first try?'},
+          thu:{tag:'Build',cls:'build',text:'Fix the top 2 failure modes. Re-evaluate. Document the improvement.'},
+          fri:{tag:'Build',cls:'build',text:'Deploy. Clean GitHub repo. Record a 3-minute demo.'},
+          sat:{tag:'Practice',cls:'theory',text:'Full project walkthrough out loud. Motivation, architecture, tradeoffs, results, failure modes. 15 minutes.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 4 done.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Agentic coding assistant',desc:'Multi-agent. Memory. Tool use. RAG for codebase context. Evaluation pipeline. Deployed and documented.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p5',
+    nav:'5 · Backend',
+    flowLabel:'Backend (Java + FastAPI)',
+    flowClass:'fn-be',
+    weeks:'Wks 32–38',
+    pill:'BACKEND',
+    pillColor:'var(--orange)',
+    pillBg:'var(--orange-bg)',
+    borderColor:'var(--orange-border)',
+    title:'Phase 5 — Backend as an AI Engineer',
+    meta:'Weeks 32–38 · 1–2 hrs/day · No holes',
+    why:'The rare AI engineer who can also build the backend system serving the model is worth significantly more than someone who only does ML. Java Spring Boot is directly employable in Germany. FastAPI is the standard for serving Python ML models. You need both.',
+    whyColor:'var(--orange-border)',
+    tip:'Your Java Spring Boot background is a genuine advantage in Germany. SAP, Bosch, Siemens, Deutsche Bank all run heavily on Java. Do not abandon it. The ideal profile is someone who can build the AI model AND the backend serving it. That combination is rare.',
+    chartTitle:'Skills after Phase 5',
+    chart:[
+      {label:'Java Spring Boot',pct:85,color:'var(--orange)'},
+      {label:'FastAPI',pct:85,color:'var(--teal)'},
+      {label:'Redis caching',pct:80,color:'var(--amber)'},
+      {label:'Async systems',pct:80,color:'var(--blue)'},
+      {label:'pgvector',pct:80,color:'var(--purple)'},
+    ],
+    weeks_data:[
+      {
+        label:'Spring Boot Wk 1 — Core API',
+        intro:'Build a production-grade REST API from scratch. No shortcuts. Understand what every annotation does.',
+        keywords:[
+          {text:'Spring Boot auto-config',c:'var(--orange)',bg:'var(--orange-bg)'},
+          {text:'beans & DI',c:'var(--orange)',bg:'var(--orange-bg)'},
+          {text:'REST controllers',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'@RequestMapping',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Spring Data JPA',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'entities & repositories',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'JWT authentication',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Spring Security',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'@ControllerAdvice',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'input validation',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Backend',cls:'be',text:'Spring Boot fundamentals — auto-configuration, beans, dependency injection. What happens at startup?'},
+          tue:{tag:'Build',cls:'build',text:'Build a REST API from scratch: full CRUD for a resource. No tutorials — just Spring docs.'},
+          wed:{tag:'Backend',cls:'be',text:'Spring Data JPA — entities, repositories, relationships, lazy vs eager loading.'},
+          thu:{tag:'Build',cls:'build',text:'Add PostgreSQL. Implement all CRUD with JPA. Handle database errors properly.'},
+          fri:{tag:'Backend',cls:'be',text:'Spring Security — authentication filter chain. JWT tokens. Protect endpoints by role.'},
+          sat:{tag:'Build',cls:'build',text:'Add JWT auth. Add global exception handling (@ControllerAdvice). Add input validation.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Secure REST API',desc:'Full CRUD + JWT auth + global error handling + input validation. Production-ready.',color:'var(--orange)',bg:'var(--orange-bg)'},
+        ]
+      },
+      {
+        label:'Spring Boot Wk 2 — Async & Testing',
+        intro:'Async processing and comprehensive testing are what separate production-grade Spring Boot from tutorial Spring Boot.',
+        keywords:[
+          {text:'@Async',c:'var(--orange)',bg:'var(--orange-bg)'},
+          {text:'CompletableFuture',c:'var(--orange)',bg:'var(--orange-bg)'},
+          {text:'ThreadPoolTaskExecutor',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Mockito',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'@SpringBootTest',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'MockMvc',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'WebClient',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'test coverage',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Backend',cls:'be',text:'Async in Spring — @Async, CompletableFuture, ThreadPoolTaskExecutor. Why async matters for calling ML services.'},
+          tue:{tag:'Build',cls:'build',text:'Add an async endpoint that calls a slow external service. Non-blocking.'},
+          wed:{tag:'Backend',cls:'be',text:'WebClient — non-blocking HTTP client. Compare to RestTemplate. Use for calling Python ML services.'},
+          thu:{tag:'Build',cls:'build',text:'Add a Python FastAPI stub. Call it from Spring Boot via WebClient.'},
+          fri:{tag:'Backend',cls:'be',text:'Testing — Mockito for unit tests, @SpringBootTest for integration tests, MockMvc for controller tests.'},
+          sat:{tag:'Build',cls:'build',text:'Write 15 tests for your API. Mix of unit and integration. Aim for 80% coverage.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Async Spring Boot + Python bridge',desc:'Spring Boot calling FastAPI ML service. Async, non-blocking, tested.',color:'var(--orange)',bg:'var(--orange-bg)'},
+        ]
+      },
+      {
+        label:'FastAPI Week',
+        intro:'FastAPI is the standard for serving Python ML models. Async by default. Fast. Type-safe. You will use this constantly.',
+        keywords:[
+          {text:'FastAPI',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'async endpoints',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Pydantic models',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'dependency injection',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'async/await Python',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'background tasks',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'middleware',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'CORS',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'OpenAPI docs',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Backend',cls:'be',text:'FastAPI fundamentals — async endpoints, Pydantic models, path/query params, dependency injection.'},
+          tue:{tag:'Build',cls:'build',text:'Build a complete FastAPI service: /predict, /health, /metrics. Proper Pydantic schemas throughout.'},
+          wed:{tag:'Backend',cls:'be',text:'Async Python — async/await, event loop, asyncio. Why async matters for AI services with slow LLM calls.'},
+          thu:{tag:'Build',cls:'build',text:'Add async LLM calls. Handle 10 concurrent requests without blocking.'},
+          fri:{tag:'Backend',cls:'be',text:'Middleware, CORS, background tasks, exception handlers.'},
+          sat:{tag:'Build',cls:'build',text:'Connect FastAPI ML service to your Spring Boot API. Full integration test.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'FastAPI ML server',desc:'/predict + /health + /metrics + async LLM calls. Connected to Spring Boot.',color:'var(--teal)',bg:'var(--teal-bg)'},
+        ]
+      },
+      {
+        label:'Redis & Queues Week',
+        intro:'Redis caching is one of the highest-impact optimisations for AI systems. Message queues handle async work. Both are essential production tools.',
+        keywords:[
+          {text:'Redis data structures',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'TTL & eviction',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'cache-aside pattern',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'write-through',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Redis pub/sub',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'GCP Pub/Sub',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'producers & consumers',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'dead letter queues',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'pgvector',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'HNSW indexing',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Backend',cls:'be',text:'Redis — data structures (strings, hashes, lists, sets, sorted sets), TTL, eviction policies.'},
+          tue:{tag:'Build',cls:'build',text:'Add Redis caching to your FastAPI service. Cache LLM responses by prompt hash. Measure latency improvement.'},
+          wed:{tag:'Backend',cls:'be',text:'Cache strategies — cache-aside, write-through, write-behind. When to use each.'},
+          thu:{tag:'Backend',cls:'be',text:'Message queues — producers, consumers, acknowledgements, DLQ. GCP Pub/Sub setup.'},
+          fri:{tag:'Build',cls:'build',text:'Set up GCP Pub/Sub. Spring Boot publishes a task, FastAPI worker consumes it.'},
+          sat:{tag:'Build',cls:'build',text:'Add pgvector to Postgres. Semantic search endpoint in FastAPI. HNSW index.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Full AI backend system',desc:'Spring Boot → Redis cache → Pub/Sub → FastAPI ML → pgvector. Measured latency at each step.',color:'var(--orange)',bg:'var(--orange-bg)'},
+        ]
+      },
+      {
+        label:'Backend Capstone',
+        intro:'Connect everything into one production-grade AI backend. This is your architecture showcase.',
+        keywords:[
+          {text:'microservices',c:'var(--orange)',bg:'var(--orange-bg)'},
+          {text:'Docker Compose',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'model routing',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'cost optimisation',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Build',cls:'build',text:'Capstone: AI-powered backend. Spring Boot orchestration + FastAPI ML serving + Redis + pgvector + Pub/Sub.'},
+          tue:{tag:'Build',cls:'build',text:'Add model routing — route simple queries to a cheap model, complex ones to powerful one.'},
+          wed:{tag:'Build',cls:'build',text:'Add cost tracking — log token usage per request. Build a cost dashboard.'},
+          thu:{tag:'Build',cls:'build',text:'Full test suite. Unit tests for Java. Integration tests for the pipeline.'},
+          fri:{tag:'Build',cls:'build',text:'Docker Compose — docker-compose up starts the entire system. One command.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Walk me through your backend architecture." Every service, every tradeoff, every design decision. 15 minutes.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 5 done.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Production AI backend',desc:'Spring Boot + FastAPI + Redis + pgvector + Pub/Sub + Docker Compose. One command to run. Fully tested.',color:'var(--orange)',bg:'var(--orange-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p6',
+    nav:'6 · MLOps',
+    flowLabel:'MLOps',
+    flowClass:'fn-mlops',
+    weeks:'Wks 39–46',
+    pill:'MLOPS',
+    pillColor:'var(--amber)',
+    pillBg:'var(--amber-bg)',
+    borderColor:'var(--amber-border)',
+    title:'Phase 6 — MLOps & Production AI',
+    meta:'Weeks 39–46 · 1–2 hrs/day · From notebook to production',
+    why:'Models that are not deployed are worthless. MLOps is how you take a trained model and make it reliable, scalable, and maintainable in production. This is what German companies actually hire for — not research, not notebooks, but production systems.',
+    whyColor:'var(--amber-border)',
+    tip:'The capstone of this phase — a single GitHub repo showing train → evaluate → deploy → monitor in one command — is worth more to a hiring manager or admissions committee than 20 separate mini-projects. Make it excellent.',
+    chartTitle:'Skills after Phase 6',
+    chart:[
+      {label:'Docker / K8s basics',pct:85,color:'var(--amber)'},
+      {label:'MLflow / W&B',pct:85,color:'var(--teal)'},
+      {label:'GCP Vertex AI',pct:80,color:'var(--blue)'},
+      {label:'CI/CD for ML',pct:80,color:'var(--purple)'},
+      {label:'Monitoring',pct:75,color:'var(--coral)'},
+    ],
+    weeks_data:[
+      {
+        label:'Week 39 — Docker for ML',
+        intro:'Containers are the foundation of reproducible ML. A model that only runs on your laptop is not production-ready.',
+        keywords:[
+          {text:'Docker images',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Dockerfile',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'layers & cache',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'multi-stage builds',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'volumes',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'networking',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'Docker Compose',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'GCR / Docker Hub',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'GCS bucket mounting',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'billing alerts',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'dataset streaming from GCS',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Docker fundamentals — images, layers, containers, build cache. Why ML engineers need Docker.'},
+          tue:{tag:'Build',cls:'build',text:'Containerise your Phase 4 fine-tuned model. Dockerfile from scratch.'},
+          wed:{tag:'Build',cls:'build',text:'Multi-stage build: separate build and runtime stages. Minimise image size.'},
+          thu:{tag:'Theory',cls:'theory',text:'Docker volumes, networking, environment variables. How containers communicate.'},
+          fri:{tag:'Build',cls:'build',text:'Docker Compose: model server + Postgres + Redis. All running together locally.'},
+          sat:{tag:'Cloud',cls:'build',text:'Push your image to GCR (Google Container Registry). Mount a GCS bucket as a volume. Read your training dataset directly from GCS without downloading it. Set a billing alert so you never get a surprise bill.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Containerised ML stack',desc:'Model server + Postgres + Redis in Docker Compose. One command to run.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 40 — Model Serving',
+        intro:'FastAPI for serving, request batching for throughput, proper health checks and metrics for observability.',
+        keywords:[
+          {text:'model serving',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'inference latency',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'request batching',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'throughput',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'health checks',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'p95 / p99 latency',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'model warming',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Model serving patterns — online inference, batch inference, streaming. When each is appropriate.'},
+          tue:{tag:'Build',cls:'build',text:'FastAPI model server: /predict, /health, /metrics. Proper Pydantic schemas. Async endpoints.'},
+          wed:{tag:'Theory',cls:'theory',text:'Request batching — why it matters for GPU utilisation. Implement dynamic batching.'},
+          thu:{tag:'Build',cls:'build',text:'Add batched inference. Benchmark throughput improvement. Document p95 latency.'},
+          fri:{tag:'Build',cls:'build',text:'Add model warming on startup. Test cold start vs warm start latency.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How would you serve an LLM in production handling 1000 requests/second?" Full design.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Production model server',desc:'FastAPI + batching + health checks + metrics. Benchmarked throughput and latency.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 41 — Experiment Tracking',
+        intro:'If you cannot reproduce your best model, it does not exist. MLflow and W&B give you complete experiment history.',
+        keywords:[
+          {text:'MLflow',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'experiment runs',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'parameters & metrics',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'artifacts',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Model Registry',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'staging → production',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'model versioning',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Tools',cls:'tools',text:'MLflow — tracking, runs, parameters, metrics, artifacts. Set up local tracking server.'},
+          tue:{tag:'Build',cls:'build',text:'Log all your Phase 2 and 3 experiments into MLflow retrospectively.'},
+          wed:{tag:'Tools',cls:'tools',text:'MLflow Model Registry — register a model, version it, promote to staging then production.'},
+          thu:{tag:'Build',cls:'build',text:'Register your best model. Add description, tags, and link to its evaluation report.'},
+          fri:{tag:'Theory',cls:'theory',text:'Model versioning strategy — when to create a new version vs retrain in place. Semantic versioning for models.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How do you track experiments and manage model versions in production?" Full answer.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Full experiment registry',desc:'All models tracked in MLflow. Best model registered and staged. Reproducible from scratch.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 42 — GCP Vertex AI',
+        intro:'Your GCP background gives you a head start. Vertex AI is the managed ML platform — pipelines, endpoints, monitoring, and training jobs in one place.',
+        keywords:[
+          {text:'Vertex AI',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'managed endpoints',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'autoscaling',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Vertex Pipelines',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'training jobs',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'model monitoring',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'GCS',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'preemptible / spot instances',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'cost per training run',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'billing alerts',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'GCS dataset streaming',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Tools',cls:'tools',text:'Vertex AI overview — managed pipelines, training jobs, model endpoints, monitoring.'},
+          tue:{tag:'Build',cls:'build',text:'Deploy your registered model to a Vertex AI endpoint. Test the endpoint.'},
+          wed:{tag:'Build',cls:'build',text:'Set up autoscaling. Load test the endpoint. Observe scaling behaviour.'},
+          thu:{tag:'Tools',cls:'tools',text:'Vertex AI Pipelines — define a pipeline: train → evaluate → register → deploy.'},
+          fri:{tag:'Build',cls:'build',text:'Trigger your pipeline from a GitHub push. Verify the full automation works.'},
+          sat:{tag:'Cloud',cls:'build',text:'Cost management — set GCP billing alerts, use preemptible/spot instances for training (70% cheaper), calculate cost per training run, estimate monthly inference cost for your deployed endpoint. Know your numbers before someone asks.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'Vertex AI deployment',desc:'Model deployed to Vertex AI endpoint with autoscaling. Pipeline triggered by GitHub push.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 43 — CI/CD for ML',
+        intro:'Every push to main should run model tests and, if they pass, deploy. This is how real ML teams operate.',
+        keywords:[
+          {text:'GitHub Actions',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'ML testing',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'model quality gates',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'automated retraining',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'data validation',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'Great Expectations',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'CI/CD for ML — what is different from software CI/CD. Data + model + code all versioned.'},
+          tue:{tag:'Build',cls:'build',text:'GitHub Actions: on push to main, run model tests, build Docker image, push to GCR.'},
+          wed:{tag:'Build',cls:'build',text:'Add quality gate: if model accuracy drops below threshold, block the deployment automatically.'},
+          thu:{tag:'Theory',cls:'theory',text:'Testing ML — unit tests for preprocessing, integration tests for inference, data validation.'},
+          fri:{tag:'Build',cls:'build',text:'Write 15 tests for your ML pipeline. Every preprocessing function tested. Every endpoint tested.'},
+          sat:{tag:'Practice',cls:'theory',text:'"How do you prevent a bad model from reaching production?" Full answer with testing strategy.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'ML CI/CD pipeline',desc:'GitHub Actions: test → build → quality gate → deploy. Fully automated.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'Week 44 — Monitoring',
+        intro:'Models degrade in production. Data distributions shift. Monitoring is how you catch this before it causes business damage.',
+        keywords:[
+          {text:'data drift',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'model drift',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'Prometheus',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Grafana',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'PromQL',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'alerting',c:'var(--purple)',bg:'var(--purple-bg)'},
+          {text:'Evidently AI',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'retraining triggers',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Theory',cls:'theory',text:'Data drift vs model drift — definitions, detection methods, when each requires retraining.'},
+          tue:{tag:'Tools',cls:'tools',text:'Prometheus — metrics collection, exporters, PromQL queries.'},
+          wed:{tag:'Build',cls:'build',text:'Add Prometheus metrics to your FastAPI server: request count, latency histogram, error rate.'},
+          thu:{tag:'Tools',cls:'tools',text:'Grafana — connect to Prometheus, build a 4-panel dashboard: requests/min, p95 latency, error rate, accuracy.'},
+          fri:{tag:'Build',cls:'build',text:'Add Evidently AI for data drift detection. Set up an alert when drift exceeds threshold.'},
+          sat:{tag:'Practice',cls:'theory',text:'"Your model accuracy dropped 10% overnight. Walk me through what you do." Full incident response.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Solid',name:'ML monitoring stack',desc:'Prometheus + Grafana + Evidently AI. Alert on drift. Trigger retraining automatically.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      },
+      {
+        label:'MLOps Capstone',
+        intro:'Connect everything. One repository. One command. Train → evaluate → register → deploy → monitor. This is your portfolio centrepiece.',
+        keywords:[
+          {text:'end-to-end MLOps',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'infrastructure as code',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Terraform basics',c:'var(--teal)',bg:'var(--teal-bg)'},
+        ],
+        days:{
+          mon:{tag:'Build',cls:'build',text:'Connect everything: train → MLflow → Docker → Vertex AI → Prometheus → Grafana.'},
+          tue:{tag:'Build',cls:'build',text:'make deploy — one command triggers the full pipeline end to end.'},
+          wed:{tag:'Build',cls:'build',text:'Add automatic retraining trigger: drift detected → new training job → quality gate → deploy.'},
+          thu:{tag:'Build',cls:'build',text:'Load test. Document max throughput, p99 latency, cost per 1000 requests.'},
+          fri:{tag:'Build',cls:'build',text:'Architecture diagram. Clean README. Record 3-minute demo video.'},
+          sat:{tag:'Practice',cls:'theory',text:'Present the full system to an imaginary senior engineer. 15 minutes. Every decision justified.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest. Phase 6 done.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Complete MLOps system',desc:'Train → evaluate → register → deploy → monitor. One command. Automated retraining. Full observability. GitHub portfolio ready.',color:'var(--amber)',bg:'var(--amber-bg)'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id:'p7',
+    nav:'7 · System Design',
+    flowLabel:'System Design',
+    flowClass:'fn-sd',
+    weeks:'Wks 20+ (parallel)',
+    pill:'SYSTEM DESIGN',
+    pillColor:'var(--green)',
+    pillBg:'var(--green-bg)',
+    borderColor:'var(--green-border)',
+    title:'Phase 7 — System Design (parallel track)',
+    meta:'30 mins/day from Week 20 onwards · runs parallel to Phases 4–6',
+    why:'System design is your stated biggest fear. It is also the topic that appears in every serious interview — AI engineer, backend, research. The fix is not memorisation. It is learning a repeatable framework and applying it to one new problem every week for 10 weeks.',
+    whyColor:'var(--green-border)',
+    tip:'System design is a thinking framework. Once you have: clarify → estimate → design → deep-dive → tradeoffs — you can answer any question even if you have never seen it before. Practice out loud every single time. The spoken version is what gets tested.',
+    chartTitle:'Skills after Phase 7',
+    chart:[
+      {label:'System design framework',pct:85,color:'var(--green)'},
+      {label:'ML system design',pct:85,color:'var(--teal)'},
+      {label:'Scalability reasoning',pct:80,color:'var(--amber)'},
+      {label:'Tradeoff articulation',pct:85,color:'var(--blue)'},
+    ],
+    weeks_data:[
+      {
+        label:'Wk 20 — The Framework',
+        intro:'Learn the 5-step system design framework. Apply it to simple problems first. The framework is what stops the blank.',
+        keywords:[
+          {text:'requirements clarification',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'capacity estimation',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'high-level design',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'deep dive',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'tradeoffs',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'load balancers',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'CDNs',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'caches',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'message queues',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'CAP theorem',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Framework',cls:'system',text:'5 steps: (1) clarify requirements (2) capacity estimate (3) high-level design (4) deep dive one component (5) tradeoffs.'},
+          tue:{tag:'Practice',cls:'system',text:'Apply to URL shortener. Full 15-minute walkthrough out loud. Record yourself.'},
+          wed:{tag:'Theory',cls:'system',text:'Building blocks: load balancers, CDNs, Redis cache, message queues, SQL vs NoSQL, CAP theorem.'},
+          thu:{tag:'Practice',cls:'system',text:'Apply to key-value store. Focus on consistency vs availability tradeoff.'},
+          fri:{tag:'Read',cls:'system',text:'ByteByteGo: read 2 system design articles. Note the patterns.'},
+          sat:{tag:'Practice',cls:'system',text:'Redo URL shortener without notes. Is your answer sharper?'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[]
+      },
+      {
+        label:'Wks 21–25 — ML System Design',
+        intro:'The most important system design topics for an AI engineer. These are what you will actually be asked.',
+        keywords:[
+          {text:'RAG at scale',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'ML inference system',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'feature store',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'recommendation system',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'multi-agent at scale',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'vector database at scale',c:'var(--purple)',bg:'var(--purple-bg)'},
+        ],
+        days:{
+          mon:{tag:'Design',cls:'system',text:'Week 21: Design a RAG system for 1M queries/day. Where does it break? How do you fix it?'},
+          tue:{tag:'Design',cls:'system',text:'Week 22: Design a real-time ML inference system with 10ms SLA.'},
+          wed:{tag:'Design',cls:'system',text:'Week 23: Design a feature store. Online vs offline. Point-in-time correctness.'},
+          thu:{tag:'Design',cls:'system',text:'Week 24: Design a multi-agent system for 10k concurrent users. Cost optimisation.'},
+          fri:{tag:'Design',cls:'system',text:'Week 25: Design a recommendation system. Candidate generation + ranking.'},
+          sat:{tag:'Practice',cls:'system',text:'Every Saturday: full mock interview on that week\'s design. Record yourself. Review.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[]
+      },
+      {
+        label:'Wks 26–30 — Classic + Advanced',
+        intro:'Classic system design plus advanced distributed systems concepts that appear in research and senior-level interviews.',
+        keywords:[
+          {text:'distributed systems',c:'var(--green)',bg:'var(--green-bg)'},
+          {text:'consistency models',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'Kafka architecture',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'sharding',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'replication',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'consensus (Raft)',c:'var(--purple)',bg:'var(--purple-bg)'},
+        ],
+        days:{
+          mon:{tag:'Design',cls:'system',text:'1 new problem every Monday: YouTube, Twitter feed, Uber, Kafka, distributed key-value store.'},
+          tue:{tag:'Deep Dive',cls:'system',text:'Deep dive into the hardest component of Monday\'s design.'},
+          wed:{tag:'ML Twist',cls:'system',text:'Add an ML component: now add a recommendation engine. Now add fraud detection.'},
+          thu:{tag:'Practice',cls:'system',text:'Full mock interview. 45 minutes. Record yourself.'},
+          fri:{tag:'Review',cls:'system',text:'Review your recording. What was vague? What would you change?'},
+          sat:{tag:'Practice',cls:'system',text:'Redo the design. Cleaner, sharper, more confident. 10 minutes.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[]
+      }
+    ]
+  },
+
+  {
+    id:'p8',
+    nav:'Research · FL',
+    flowLabel:'FL Research',
+    flowClass:'fn-res',
+    weeks:'Daily · 30 min',
+    pill:'RESEARCH',
+    pillColor:'var(--coral)',
+    pillBg:'var(--coral-bg)',
+    borderColor:'var(--coral-border)',
+    title:'Research Track — Federated Learning',
+    meta:'30 mins every single day from now · The one track with a hard deadline',
+    why:'This is the most important track for your German Masters application. A workshop paper co-authored with Prof. Nandi from IIT Guwahati changes your application from strong to exceptional. 30 minutes a day is not optional. It has a real deadline.',
+    whyColor:'var(--coral-border)',
+    tip:'30 minutes a day over 8 months = 120+ hours of focused research. That is enough for a workshop paper if you are consistent. Miss one day — fine. Miss a week — you are behind. This is the only track in this roadmap with a fixed external deadline tied to your future.',
+    chartTitle:'Research outputs by graduation',
+    chart:[
+      {label:'FL theory depth',pct:85,color:'var(--coral)'},
+      {label:'Implementation (Flower)',pct:80,color:'var(--teal)'},
+      {label:'Experimental results',pct:80,color:'var(--amber)'},
+      {label:'Paper writing',pct:70,color:'var(--blue)'},
+      {label:'Conference submission',pct:65,color:'var(--purple)'},
+    ],
+    weeks_data:[
+      {
+        label:'Wks 1–4 — FedAvg',
+        intro:'Read and truly understand the paper that started Federated Learning. Not just the algorithm — the motivation, the experiments, the limitations.',
+        keywords:[
+          {text:'federated learning',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'FedAvg algorithm',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'communication rounds',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'local SGD',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'model aggregation',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'IID vs non-IID',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'privacy preserving',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'on-device training',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Read',cls:'research',text:'McMahan et al. 2017 — FedAvg. Read abstract and introduction. Understand the motivation.'},
+          tue:{tag:'Read',cls:'research',text:'FedAvg algorithm section. Read until you can write the algorithm from memory.'},
+          wed:{tag:'Write',cls:'research',text:'Write a 1-page summary in your own words. No copy-paste. Every concept in your own language.'},
+          thu:{tag:'Read',cls:'research',text:'Experiments section. What datasets? What baselines? What did they prove?'},
+          fri:{tag:'Practice',cls:'research',text:'What are the 3 biggest limitations of FedAvg? Write them before googling.'},
+          sat:{tag:'Practice',cls:'research',text:'Explain FedAvg out loud in 5 minutes as if presenting to your professor.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[]
+      },
+      {
+        label:'Wks 5–8 — Flower + Implementation',
+        intro:'Read the open problems survey. Pick one problem. Implement FedAvg in Flower. See it run.',
+        keywords:[
+          {text:'Flower (flwr)',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'client/server split',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'simulated clients',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'convergence',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'open problems survey',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'communication efficiency',c:'var(--amber)',bg:'var(--amber-bg)'},
+        ],
+        days:{
+          mon:{tag:'Read',cls:'research',text:'"Advances and Open Problems in FL" (2021) — introduction and table of contents.'},
+          tue:{tag:'Read',cls:'research',text:'Pick one open problem that interests you. Read that section in depth.'},
+          wed:{tag:'Code',cls:'build',text:'Install Flower. Run the quickstart tutorial. Understand client/server split.'},
+          thu:{tag:'Code',cls:'build',text:'Implement FedAvg from scratch in Flower on MNIST. 5 simulated clients.'},
+          fri:{tag:'Code',cls:'build',text:'Log accuracy per round to W&B. Visualise convergence.'},
+          sat:{tag:'Practice',cls:'research',text:'Walk through one round of FedAvg step by step. Can you explain every line of code?'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Research',name:'FedAvg on MNIST',desc:'5-client federated simulation. Convergence logged to W&B. IID data distribution.',color:'var(--coral)',bg:'var(--coral-bg)'},
+        ]
+      },
+      {
+        label:'Wks 9–16 — Non-IID + FedProx + SCAFFOLD',
+        intro:'The non-IID problem is the core challenge of Federated Learning. FedProx and SCAFFOLD are the two most important solutions. Implement all three and compare.',
+        keywords:[
+          {text:'non-IID data',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'data heterogeneity',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'FedProx',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'proximal term',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'SCAFFOLD',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'control variates',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'variance reduction',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'client drift',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'Code',cls:'build',text:'Simulate non-IID: distribute MNIST so each client has only 2 classes. Train FedAvg. Measure accuracy drop.'},
+          tue:{tag:'Read',cls:'research',text:'FedProx paper — how the proximal term prevents client drift on non-IID data.'},
+          wed:{tag:'Code',cls:'build',text:'Implement FedProx. Compare convergence against FedAvg on your non-IID setup.'},
+          thu:{tag:'Read',cls:'research',text:'SCAFFOLD paper — control variates, variance reduction, how it differs from FedProx.'},
+          fri:{tag:'Code',cls:'build',text:'Implement SCAFFOLD. Now you have 3 algorithms to compare.'},
+          sat:{tag:'Practice',cls:'research',text:'Present your 3-algorithm comparison. What did you find? What would you do differently?'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Research',name:'3-algorithm comparison',desc:'FedAvg vs FedProx vs SCAFFOLD on non-IID data. Full comparison logged to W&B.',color:'var(--coral)',bg:'var(--coral-bg)'},
+        ]
+      },
+      {
+        label:'Wks 17–24 — Paper Writing',
+        intro:'Turn your experiments into a paper. Follow academic writing conventions. Show Prof. Nandi drafts early and often.',
+        keywords:[
+          {text:'academic writing',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'LaTeX / Overleaf',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'related work',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'ablation study',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'statistical significance',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'NeurIPS workshop',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'ICML workshop',c:'var(--blue)',bg:'var(--blue-bg)'},
+          {text:'arXiv',c:'var(--coral)',bg:'var(--coral-bg)'},
+        ],
+        days:{
+          mon:{tag:'Code',cls:'build',text:'Vary non-IID degree: 2 classes → 5 classes → IID. Full comparison. Add communication efficiency metric.'},
+          tue:{tag:'Write',cls:'research',text:'Introduction: why FL, why non-IID matters, what your paper contributes.'},
+          wed:{tag:'Write',cls:'research',text:'Related work: FedAvg, FedProx, SCAFFOLD in 1 paragraph each.'},
+          thu:{tag:'Write',cls:'research',text:'Experiments: setup, datasets, metrics, baselines.'},
+          fri:{tag:'Write',cls:'research',text:'Results and discussion: what did you find, why does it matter, what are the limits.'},
+          sat:{tag:'Practice',cls:'research',text:'Show draft to your professor. Ask for specific feedback. Act on it.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[
+          {level:'Masterpiece',name:'Workshop paper',desc:'Full research paper on FL non-IID comparison. Submitted to NeurIPS/ICML/ICLR workshop.',color:'var(--coral)',bg:'var(--coral-bg)'},
+        ]
+      },
+      {
+        label:'Wks 25+ — IIT Internship',
+        intro:'The IIT internship starts. Show Prof. Nandi everything you have built. Align your research direction with his. The paper gets stronger from here.',
+        keywords:[
+          {text:'research collaboration',c:'var(--coral)',bg:'var(--coral-bg)'},
+          {text:'paper revision',c:'var(--teal)',bg:'var(--teal-bg)'},
+          {text:'conference targeting',c:'var(--amber)',bg:'var(--amber-bg)'},
+          {text:'SOP material',c:'var(--blue)',bg:'var(--blue-bg)'},
+        ],
+        days:{
+          mon:{tag:'IIT',cls:'research',text:'First day: show Prof. Nandi your 3-algorithm comparison and paper draft. Ask for direction.'},
+          tue:{tag:'Research',cls:'research',text:'Refine your research question based on his feedback.'},
+          wed:{tag:'Code',cls:'build',text:'Run any additional experiments needed to strengthen the paper.'},
+          thu:{tag:'Write',cls:'research',text:'Revise paper based on feedback. Every revision makes it stronger.'},
+          fri:{tag:'Target',cls:'research',text:'Find the right workshop. FL-NeurIPS, FL-ICML, or relevant IEEE workshop. Check call for papers.'},
+          sat:{tag:'Practice',cls:'research',text:'Practice 10-minute research presentation. You will do this many times.'},
+          sun:{tag:'Rest',cls:'rest',text:'Rest.'},
+        },
+        projects:[]
+      }
+    ]
+  }
+];
+
+function tagCls(tag){
+  const t=tag.toLowerCase();
+  if(t.includes('cloud')) return 'tools';
+  if(t.includes('ml')||t.includes('machine')) return 'ml';
+  if(['theory','math','framework'].some(x=>t.includes(x))) return 'theory';
+  if(['tools','read','target'].some(x=>t.includes(x))) return 'tools';
+  if(['build','code','iit'].some(x=>t.includes(x))) return 'build';
+  if(['research','write','read','practice'].some(x=>t.includes(x))) return 'research';
+  if(['design','practice','deep','ml twist'].some(x=>t.includes(x))) return 'system';
+  if(['backend'].some(x=>t.includes(x))) return 'be';
+  return 'rest';
+}
+
+function headCls(c){
+  const m={theory:'theory-h',tools:'tools-h',build:'build-h',research:'research-h',system:'system-h',be:'be-h',ml:'ml-h',rest:'rest-h'};
+  return m[c]||'rest-h';
+}
+function labelCls(c){return headCls(c).replace('-h','-s')}
+
+const dayNames=['mon','tue','wed','thu','fri','sat','sun'];
+const dayLabels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+function buildFlowTrack(){
+  const track=document.getElementById('flow-track');
+  PHASES.forEach((ph,i)=>{
+    const node=document.createElement('div');
+    node.className='flow-node';
+    const isLast=(i===PHASES.length-1);
+    const arrow=!isLast?`<span style="position:absolute;right:-14px;top:13px;font-size:13px;color:var(--text3);pointer-events:none">→</span>`:'';
+    node.style.position='relative';
+    node.innerHTML=`<div class="flow-box ${ph.flowClass}" onclick="showPhase('${ph.id}')" style="width:100%">${ph.flowLabel}</div><div class="flow-week">${ph.weeks}</div>${arrow}`;
+    track.appendChild(node);
+  });
+}
+
+function buildNav(){
+  const nav=document.getElementById('phase-nav');
+  PHASES.forEach((ph,i)=>{
+    const btn=document.createElement('button');
+    btn.className='pnav'+(ph.navClass?' '+ph.navClass:'')+(i===0?' on':'');
+    btn.textContent=ph.nav;
+    btn.onclick=()=>showPhase(ph.id,btn);
+    nav.appendChild(btn);
+  });
+}
+
+function buildPhaseView(ph){
+  const container=document.createElement('div');
+  container.id=ph.id;
+  container.className='pview'+(ph.id==='p0'?' on':'');
+
+  let html=`<div class="phase-header-block">`;
+  html+=`<div class="phase-title-row"><span class="phase-pill" style="color:${ph.pillColor};background:${ph.pillBg};border:0.5px solid ${ph.borderColor}">${ph.pill}</span><span class="phase-title-text">${ph.title}</span></div>`;
+  html+=`<div class="phase-meta">${ph.meta}</div>`;
+  html+=`<div class="phase-why" style="border-color:${ph.borderColor};background:${ph.pillBg}">${ph.why}</div>`;
+  html+=`</div>`;
+
+  if(ph.id==='p2'){
+    html+=`<div class="ml-banner"><div class="ml-banner-title">★ Why Machine Learning is the most important phase</div><div class="ml-banner-text">Classical ML — linear regression, decision trees, evaluation, feature engineering — is the foundation everything else builds on. Deep learning, LLMs, agents — they all require you to understand loss functions, overfitting, cross-validation, and model evaluation. Skip this phase or rush it and you will have gaps that surface in every interview and every research conversation for the rest of your career. Do it once, properly.</div></div>`;
+  }
+
+  html+=`<div class="wk-sel" id="wksel-${ph.id}">`;
+  ph.weeks_data.forEach((w,i)=>{
+    html+=`<button class="ws${i===0?' on':''}" onclick="showWeek('${ph.id}',${i},this)">${w.label}</button>`;
+  });
+  html+=`</div>`;
+  html+=`<div id="wkcontent-${ph.id}"></div>`;
+
+  html+=`<div class="chart-section"><div class="chart-title">${ph.chartTitle}</div><div class="progress-bars" id="chart-${ph.id}">`;
+  ph.chart.forEach(bar=>{
+    html+=`<div class="pb-row"><div class="pb-label">${bar.label}</div><div class="pb-track"><div class="pb-fill" style="width:0%;background:${bar.color}" data-pct="${bar.pct}"></div></div><div class="pb-pct">${bar.pct}%</div></div>`;
+  });
+  html+=`</div></div>`;
+  html+=`<div class="tip">${ph.tip}</div>`;
+
+  container.innerHTML=html;
+  document.getElementById('phase-views').appendChild(container);
+  renderWeek(ph.id,0);
+}
+
+function renderWeek(pid,wi){
+  const ph=PHASES.find(p=>p.id===pid);
+  const w=ph.weeks_data[wi];
+  let html='';
+
+  if(w.intro) html+=`<div class="week-intro">${w.intro}</div>`;
+
+  if(w.keywords&&w.keywords.length){
+    html+=`<div class="keywords-row">`;
+    w.keywords.forEach(kw=>{
+      html+=`<div class="kw" style="color:${kw.c};background:${kw.bg};border-color:${kw.c}40">${kw.text}</div>`;
+    });
+    html+=`</div>`;
+  }
+
+  html+=`<div class="day-grid">`;
+  dayNames.forEach((d,i)=>{
+    const slot=w.days[d];
+    if(!slot) return;
+    const c=slot.cls||tagCls(slot.tag);
+    const hc=headCls(c);
+    const lc=labelCls(c);
+    html+=`<div class="day-card">`;
+    html+=`<div class="dc-head ${hc}"><span>${dayLabels[i]}</span><span style="font-size:9px;opacity:.7">${slot.tag}</span></div>`;
+    html+=`<div class="dc-body"><div class="slot"><div class="slot-label ${lc}">${slot.tag}</div><div class="slot-text">${slot.text}</div></div></div>`;
+    html+=`</div>`;
+  });
+  html+=`</div>`;
+
+  if(w.projects&&w.projects.length){
+    html+=`<div class="projects-section"><div class="section-label" style="margin-bottom:10px">Projects this week — easy to masterpiece</div><div class="proj-grid">`;
+    w.projects.forEach(proj=>{
+      html+=`<div class="proj-card" style="border-color:${proj.color}40">`;
+      html+=`<div class="proj-level" style="color:${proj.color}">${proj.level}</div>`;
+      html+=`<div class="proj-name">${proj.name}</div>`;
+      html+=`<div class="proj-desc">${proj.desc}</div>`;
+      html+=`</div>`;
+    });
+    html+=`</div></div>`;
+  }
+
+  document.getElementById(`wkcontent-${pid}`).innerHTML=html;
+}
+
+function showWeek(pid,wi,el){
+  document.querySelectorAll(`#wksel-${pid} .ws`).forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  renderWeek(pid,wi);
+}
+
+function showPhase(pid,btn){
+  document.querySelectorAll('.pview').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.pnav').forEach(e=>e.classList.remove('on'));
+  const el=document.getElementById(pid);
+  if(el) el.classList.add('on');
+  if(btn){
+    btn.classList.add('on');
+  } else {
+    const navBtns=document.querySelectorAll('.pnav');
+    PHASES.forEach((ph,i)=>{if(ph.id===pid) navBtns[i]&&navBtns[i].classList.add('on')});
+  }
+  setTimeout(animateCharts,100);
+}
+
+function animateCharts(){
+  document.querySelectorAll('.pview.on .pb-fill').forEach(el=>{
+    el.style.width=el.dataset.pct+'%';
+  });
+}
+
+buildFlowTrack();
+buildNav();
+PHASES.forEach(ph=>buildPhaseView(ph));
+setTimeout(animateCharts,300);
+</script>
+</body>
+</html>
